@@ -1,0 +1,29 @@
+# Vivado generated files
+*.jou
+*.log
+*.str
+*.pb
+*.wdb
+*.wcfg
+*.dcp
+*.bit
+*.bin
+*.ltx
+*.rpt
+*.rpx
+*.vds
+*.cache/
+*.runs/
+*.sim/
+*.hw/
+*.ip_user_files/
+.jobs/
+.Xil/
+
+# Windows files
+Thumbs.db
+Desktop.ini
+
+# Additional Vivado generated run folders
+/synth_1/
+/impl_1/

@@ -1,0 +1,4 @@
+﻿"test_id","test_case","expected","observed","pass_fail","evidence"
+"T01","Normal input","1","1","PASS","PowerShell validation test"
+"T02","Missing input","REJECT: missing input_a","REJECT: missing input_a","PASS","PowerShell validation test"
+"T03","Constraint violation","REJECT: input_a must be 0 or 1","REJECT: input_a must be 0 or 1","PASS","PowerShell validation test"

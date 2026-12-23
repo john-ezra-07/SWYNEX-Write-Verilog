@@ -1,0 +1,26 @@
+STARTING LOGIC CONTROLLER VERIFICATION
+CASE 1 PASS | R=0 E=0 A=0 B=0 | Expected=0 Observed=0
+CASE 2 PASS | R=0 E=0 A=0 B=1 | Expected=0 Observed=0
+CASE 3 PASS | R=0 E=0 A=1 B=0 | Expected=0 Observed=0
+CASE 4 PASS | R=0 E=0 A=1 B=1 | Expected=0 Observed=0
+CASE 5 PASS | R=0 E=1 A=0 B=0 | Expected=0 Observed=0
+CASE 6 PASS | R=0 E=1 A=0 B=1 | Expected=0 Observed=0
+CASE 7 PASS | R=0 E=1 A=1 B=0 | Expected=0 Observed=0
+CASE 8 PASS | R=0 E=1 A=1 B=1 | Expected=1 Observed=1
+CASE 9 PASS | R=1 E=0 A=0 B=0 | Expected=0 Observed=0
+CASE 10 PASS | R=1 E=0 A=0 B=1 | Expected=0 Observed=0
+CASE 11 PASS | R=1 E=0 A=1 B=0 | Expected=0 Observed=0
+CASE 12 PASS | R=1 E=0 A=1 B=1 | Expected=0 Observed=0
+CASE 13 PASS | R=1 E=1 A=0 B=0 | Expected=0 Observed=0
+CASE 14 PASS | R=1 E=1 A=0 B=1 | Expected=0 Observed=0
+CASE 15 PASS | R=1 E=1 A=1 B=0 | Expected=0 Observed=0
+CASE 16 PASS | R=1 E=1 A=1 B=1 | Expected=0 Observed=0
+CASE 17 PASS | R=0 E=1 A=x B=1 | Expected=x Observed=x
+CASE 18 PASS | R=0 E=1 A=1 B=z | Expected=x Observed=x
+--------------------------------
+TOTAL CASES : 18
+PASSED      : 18
+FAILED      : 0
+--------------------------------
+ALL TESTS PASSED
+$finish called at time : 180 ns : File "D:/Task2_Verilog_Logic/logic_controller_tb.v" Line 94
