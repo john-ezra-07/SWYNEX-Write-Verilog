@@ -1,27 +1,39 @@
-# Task 2 – Write Verilog
+# Task 2 – Verilog Logic Design and Validation
 
-## Objective
-Implement and verify a small synthesizable combinational logic module for the fictional digital-controller practice case.
+## 1. Project Overview
 
-## Supplied input
-`practice-data.csv` contains 16 records and these fields: `case_id`, `reset`, `enable`, `input_a`, `input_b`, and `expected_output`. Keep the original input unchanged; use a separate working copy if needed. The practice data is synthetic.
+This project implements and validates a combinational logic circuit using Verilog HDL in AMD Xilinx Vivado.
 
-## Logic function
-The output is HIGH only when reset is LOW and enable, input_a, and input_b are HIGH.
+The circuit takes four inputs (`reset`, `enable`, `input_a`, and `input_b`) and produces one output (`output_y`).
 
-Boolean expression: `output_y = (~reset) & enable & input_a & input_b`
+The project also includes CSV input-data handling and validation using the supplied practice data and validation template.
 
-Equivalent notation: `Y = R' E A B`
+## 2. Tools and Technologies
 
-Reset is active-high and forces the output LOW. The module is combinational and has no clock, registers, or memory.
-
-## Tools and environment
 - AMD Xilinx Vivado 2026.1
-- Verilog HDL and Vivado XSIM
-- Vivado project target part: `xc7vx485tffg1157-1`
+- Verilog HDL
+- XSim behavioral simulation
+- Windows PowerShell
+- CSV files for practice data and validation records
 
-## Design source
-File: `logic_controller.v`
+## 3. Project Logic
+
+The Boolean expression is:
+
+**Y = R' · E · A · B**
+
+Where:
+- R = Reset
+- E = Enable
+- A = Input A
+- B = Input B
+- Y = Output
+
+The reset is active-high. When reset is 1, the output is 0. When reset is 0, the output becomes 1 only when enable, input_a, and input_b are all 1.
+
+## 4. Verilog Implementation
+
+The main module is `logic_controller.v`.
 
 ```verilog
 module logic_controller (
@@ -35,61 +47,79 @@ module logic_controller (
 endmodule
 ```
 
-## Validation
-The Vivado testbench `logic_controller_tb.v` was run. The reported console log shows 16 normal binary-input cases, one unknown (`X`) input case, and one high-impedance (`Z`) input case: 18 total, 18 passed, 0 failed. Simulation finished at 180 ns.
+This is a combinational circuit. It does not use a clock or sequential storage elements.
 
-`validation-results.csv` records the expected and observed values from the reported simulation output. Save the actual Vivado console log as `evidence/simulation_console.txt`. Include waveform or schematic screenshots only if you actually captured them.
+## 5. Input Data and File Organization
 
-**Note:** `X` and `Z` are simulation values, not ordinary physical input levels. These tests demonstrate simulator logic-value behavior; they do not establish physical fault detection.
+The supplied synthetic practice data and data dictionary are preserved separately from the working files.
 
-## Reproduction steps
-1. Open the Vivado `.xpr` project.
-2. Confirm `logic_controller.v` is included as the design source.
-3. Confirm `logic_controller_tb.v` is included as the simulation source and is selected as simulation top.
-4. Choose **Run Simulation → Run Behavioral Simulation**.
-5. Run the testbench to completion and inspect the console.
-6. Confirm the summary reports 18 passed and 0 failed.
-7. Set `logic_controller` as design top if needed and run synthesis.
-8. Open the synthesized schematic/netlist view.
+- `original-input/` – Original copies of the supplied input files and validation template.
+- `working/working-data.csv` – Separate working copy of the practice data.
+- `working/validation-results.csv` – Completed CSV workflow validation results.
+- `evidence/` – Validation evidence and supporting records.
 
-## Assumptions
-- `reset` is active-high.
-- Intended functional input values are binary 0 and 1.
-- The module is combinational.
-- The output follows the Boolean expression above.
-- The supplied practice data is synthetic.
+The `case_id` field is preserved as text. Missing input values are not silently replaced with default values.
 
-## Limitations
-- This is a small logic-module exercise, not a complete physical controller.
-- `X` and `Z` checks are simulation-only.
-- Simulation and synthesis do not by themselves prove operation on a physical FPGA board.
-- No physical hardware testing is claimed unless separately performed and documented.
+**Project assumption:** The supplied practice data uses binary values (0 and 1) for the logic inputs. Therefore, values outside this range are rejected during the CSV workflow validation.
 
-## Original-to-output workflow
-Keep the supplied original files unchanged and identify generated files clearly. Suggested structure:
+## 6. RTL Simulation Results
 
-```text
-Task2_Verilog_Logic/
-├── Task2_Verilog_Logic.xpr
-├── logic_controller.v
-├── logic_controller_tb.v
-├── practice-data.csv
-├── data-dictionary.csv
-├── validation-results.csv
-├── README.md
-└── evidence/
-    └── simulation_console.txt
-```
+The Verilog testbench `logic_controller_tb.v` was used for behavioral simulation.
 
-Keep all Vivado project files required to reopen the project. Add screenshots only when they exist; do not use placeholder evidence.
+The testbench checks:
+- All 16 combinations of the four binary inputs.
+- An unknown (`X`) input condition.
+- A high-impedance (`Z`) input condition.
 
-## Final review
-- [ ] Verilog source opens in Vivado.
-- [ ] Testbench opens and runs.
-- [ ] Original practice input and dictionary are included unchanged.
-- [ ] Validation results show expected and observed outputs.
-- [ ] Actual simulation console log is saved.
-- [ ] README documents tools, steps, assumptions, and limitations.
-- [ ] Project reopens from its `.xpr` file.
-- [ ] No credentials, personal information, or confidential data are included.
+**Simulation result:**
+- Total test cases: 18
+- Passed: 18
+- Failed: 0
 
+All 18 testbench checks passed in Vivado simulation.
+
+The X and Z cases are simulation-only checks. They do not represent physical input levels or prove hardware fault detection.
+
+## 7. CSV Workflow Validation Results
+
+The supplied `validation-template.csv` was used to record three workflow validation cases.
+
+| Test ID | Test case | Expected result | Observed result | Status |
+|---|---|---|---|---|
+| T01 | Normal input | 1 | 1 | PASS |
+| T02 | Missing input | Reject missing input_a | Reject missing input_a | PASS |
+| T03 | Constraint violation | Reject input_a value 2 | Reject input_a value 2 | PASS |
+
+**CSV validation summary:** 3 tests passed, 0 failed.
+
+These checks were performed separately using PowerShell. They are not part of the Verilog RTL simulation.
+
+## 8. Evidence and Implementation
+
+The project was opened and worked on in Vivado. Behavioral simulation, waveform inspection, synthesis, and implementation were completed.
+
+The project does not claim a physical FPGA board test or hardware measurement.
+
+Supporting evidence is stored in the `evidence/` folder.
+
+## 9. Limitations
+
+- The Verilog module implements only the specified combinational logic.
+- CSV validation is performed separately from the Verilog module.
+- The binary input restriction is a project assumption based on the supplied practice data.
+- X and Z behavior is checked in simulation only.
+- No physical FPGA board testing is claimed.
+
+## 10. Reproducibility
+
+1. Open `Task2_Verilog_Logic.xpr` in AMD Xilinx Vivado.
+2. Check that `logic_controller.v` is included as the design source.
+3. Check that `logic_controller_tb.v` is included as the simulation source.
+4. Select `logic_controller_tb` as the simulation top.
+5. Run Behavioral Simulation.
+6. Review the simulation transcript and waveform.
+7. Run synthesis and implementation if you want to reproduce those stages.
+
+## 11. Data Notice
+
+All supplied practice records are synthetic. No personal, confidential, or credential information is used in this project.
